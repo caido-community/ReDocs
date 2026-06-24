@@ -84,14 +84,7 @@ const processingStep = computed(
     requestProcessing.processingStep.value,
 );
 
-const handleFileUploadSuccess = (
-  result: ImportResult,
-  fileContent?: string,
-  fileName?: string,
-) => {
-  if (fileContent && fileName) {
-    result.uploadedFileInfo = { content: fileContent, name: fileName };
-  }
+const handleFileUploadSuccess = (result: ImportResult, fileName?: string) => {
   handleImportSuccess(result, fileName);
 };
 
@@ -147,11 +140,7 @@ const handleVariablesSelected = async (
   envName: string,
 ) => {
   showEnvironment.value = false;
-  await environmentCreation.createEnvironment(
-    selectedVariables,
-    envName,
-    importResult.value?.uploadedFileInfo,
-  );
+  await environmentCreation.createEnvironment(selectedVariables, envName);
 };
 
 const handleAuthConfigured = async (authConfig: AuthConfig) => {
@@ -160,7 +149,6 @@ const handleAuthConfigured = async (authConfig: AuthConfig) => {
     selectedRequests.value,
     importResult.value?.collectionName || "Unknown",
     authConfig,
-    importResult.value?.uploadedFileInfo,
   );
 };
 
@@ -170,7 +158,6 @@ const handleAuthSkipped = async (authConfig?: AuthConfig) => {
     selectedRequests.value,
     importResult.value?.collectionName || "Unknown",
     authConfig || { type: "none" },
-    importResult.value?.uploadedFileInfo,
   );
 };
 </script>

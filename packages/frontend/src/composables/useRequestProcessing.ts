@@ -7,7 +7,6 @@ import type {
   ProcessedRequest,
 } from "../types/index.js";
 import type { FrontendSDK } from "../types.js";
-import { createFileManager } from "../utils";
 
 import { useReplaySession } from "./useReplaySession";
 
@@ -17,13 +16,11 @@ export const useRequestProcessing = (sdk: FrontendSDK) => {
 
   const repository = useImportRepository(sdk);
   const replaySession = useReplaySession(sdk);
-  const fileManager = createFileManager(sdk);
 
   const processRequests = async (
     selectedRequests: ImportedRequest[],
     collectionName: string,
     authConfig: AuthConfig,
-    uploadedFileInfo?: { content: string; name: string },
   ) => {
     isProcessing.value = true;
     processingStep.value = "Processing requests...";
@@ -47,13 +44,6 @@ export const useRequestProcessing = (sdk: FrontendSDK) => {
           variant: "success",
           duration: 4000,
         });
-
-        if (uploadedFileInfo) {
-          await fileManager.saveFileToUserFiles(
-            uploadedFileInfo.name,
-            uploadedFileInfo.content,
-          );
-        }
       } else {
         const errorMessage = result.message || "Failed to process requests";
         sdk.window.showToast(`Request processing failed: ${errorMessage}`, {

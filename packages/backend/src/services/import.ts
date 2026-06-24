@@ -1,3 +1,5 @@
+import { readFile } from "fs/promises";
+
 import type { SDK } from "caido:plugin";
 import type { ImportResult } from "shared";
 
@@ -22,10 +24,23 @@ import {
 
 export const processImportFile = async (
   sdk: SDK,
-  fileContent: string,
+  filePath: string,
   fileName: string,
 ): Promise<ImportResult> => {
   try {
+    let fileContent: string;
+    try {
+      fileContent = await readFile(filePath, { encoding: "utf8" });
+    } catch (readError: unknown) {
+      const message =
+        readError instanceof Error ? readError.message : String(readError);
+      return {
+        success: false,
+        error: message,
+        message: `Failed to read uploaded file "${fileName}": ${message}`,
+      };
+    }
+
     const detectionResult = detectFileType(sdk, fileContent, fileName);
 
     const validation = validateFileTypeSupport(detectionResult.type, fileName);

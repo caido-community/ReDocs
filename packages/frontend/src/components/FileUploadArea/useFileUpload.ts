@@ -20,7 +20,7 @@ const isFileSupported = (file: File): boolean => {
 export const useFileUpload = (
   sdk: FrontendSDK,
   disabled: () => boolean,
-  onSuccess: (result: unknown, fileContent?: string, fileName?: string) => void,
+  onSuccess: (result: unknown, fileName?: string) => void,
   onError: (error: string) => void,
 ) => {
   const isUploading = ref(false);
@@ -52,11 +52,28 @@ export const useFileUpload = (
     }, 200);
 
     try {
-      const fileContent = await file.text();
-      const result = await sdk.backend.processImportFile(
-        fileContent,
-        file.name,
-      );
+      const hostedFile = await sdk.files.create(file);
+
+      let result: Awaited<ReturnType<typeof sdk.backend.processImportFile>>;
+      try {
+        result = await sdk.backend.processImportFile(
+          hostedFile.path,
+          file.name,
+        );
+      } finally {
+        try {
+          await sdk.files.delete(hostedFile.id);
+        } catch (deleteError: unknown) {
+          const deleteMessage =
+            deleteError instanceof Error
+              ? deleteError.message
+              : String(deleteError);
+          sdk.window.showToast(
+            `Could not remove temporary file "${file.name}" from Files: ${deleteMessage}`,
+            { variant: "warning", duration: 4000 },
+          );
+        }
+      }
 
       clearInterval(progressInterval);
       uploadProgress.value = 100;
@@ -67,7 +84,7 @@ export const useFileUpload = (
         selectedFile.value = undefined;
 
         if (result?.success) {
-          onSuccess(result, fileContent, file.name);
+          onSuccess(result, file.name);
         } else {
           const errorMsg =
             result?.message ??

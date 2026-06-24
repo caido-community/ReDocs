@@ -3,19 +3,16 @@ import { ref } from "vue";
 import { useImportRepository } from "../repositories";
 import type { EnvironmentVariable } from "../types/index.js";
 import type { FrontendSDK } from "../types.js";
-import { createFileManager } from "../utils";
 
 export const useEnvironmentCreation = (sdk: FrontendSDK) => {
   const isCreating = ref(false);
   const creationStep = ref("");
 
   const repository = useImportRepository(sdk);
-  const fileManager = createFileManager(sdk);
 
   const createEnvironment = async (
     selectedVariables: EnvironmentVariable[],
     envName: string,
-    uploadedFileInfo?: { content: string; name: string },
   ) => {
     isCreating.value = true;
     creationStep.value = "Creating new environment...";
@@ -60,13 +57,6 @@ export const useEnvironmentCreation = (sdk: FrontendSDK) => {
           variant: "success",
           duration: 4000,
         });
-
-        if (uploadedFileInfo) {
-          await fileManager.saveFileToUserFiles(
-            uploadedFileInfo.name,
-            uploadedFileInfo.content,
-          );
-        }
       } else {
         const errorMessage =
           result.message || result.error || "No variables were created";

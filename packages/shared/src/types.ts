@@ -46,10 +46,6 @@ export type ImportResult = {
   baseUrl?: string;
   message?: string;
   error?: string;
-  uploadedFileInfo?: {
-    content: string;
-    name: string;
-  };
   savedFileName?: string;
 };
 

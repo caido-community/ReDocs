@@ -12,11 +12,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  "import-success": [
-    result: ImportResult,
-    fileContent?: string,
-    fileName?: string,
-  ];
+  "import-success": [result: ImportResult, fileName?: string];
   "import-error": [error: string];
 }>();
 
@@ -25,8 +21,8 @@ const sdk = useSDK();
 const upload = useFileUpload(
   sdk,
   () => props.disabled === true,
-  (result, fileContent, fileName) =>
-    emit("import-success", result as ImportResult, fileContent, fileName),
+  (result, fileName) =>
+    emit("import-success", result as ImportResult, fileName),
   (error) => emit("import-error", error),
 );
 
