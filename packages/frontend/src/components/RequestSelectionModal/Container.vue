@@ -165,7 +165,7 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
               data-key="id"
               scrollable
               scroll-height="400px"
-              :rows="50"
+              :virtual-scroller-options="{ itemSize: 46 }"
               class="request-selection-table"
               striped-rows
               size="small"
@@ -206,7 +206,7 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
                     @click="table.handleRowClick(data)"
                   >
                     <code
-                      class="text-sm font-mono text-surface-800 dark:text-surface-200 bg-surface-100 dark:bg-surface-800 px-2 py-1 rounded"
+                      class="whitespace-nowrap text-sm font-mono text-surface-800 dark:text-surface-200 bg-surface-100 dark:bg-surface-800 px-2 py-1 rounded"
                     >
                       {{ data.path }}
                     </code>
@@ -221,7 +221,9 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
                     class="cursor-pointer"
                     @click="table.handleRowClick(data)"
                   >
-                    <span class="text-sm text-surface-900 dark:text-surface-0">
+                    <span
+                      class="whitespace-nowrap text-sm text-surface-900 dark:text-surface-0"
+                    >
                       {{ data.name }}
                     </span>
                   </div>
