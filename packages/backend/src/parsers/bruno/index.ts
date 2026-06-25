@@ -8,7 +8,7 @@ import { bodyFromYaml } from "./body.js";
 import type { BrunoBody } from "./body.js";
 import { headersFromYaml } from "./headers.js";
 
-export type BrunoRequest = {
+type BrunoRequest = {
   id: string;
   name: string;
   method: string;

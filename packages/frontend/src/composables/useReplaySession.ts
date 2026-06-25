@@ -7,6 +7,7 @@ import { buildRawRequest } from "../utils";
 export const useReplaySession = (sdk: FrontendSDK) => {
   const isCreating = ref(false);
   const creationProgress = ref("");
+  const progress = ref(0);
 
   const createReplaySessionsInFrontend = async (
     processedRequests: ProcessedRequest[],
@@ -14,6 +15,7 @@ export const useReplaySession = (sdk: FrontendSDK) => {
   ): Promise<number> => {
     isCreating.value = true;
     creationProgress.value = "Creating collection...";
+    progress.value = 0;
 
     try {
       const existingNames = new Set(
@@ -72,6 +74,10 @@ export const useReplaySession = (sdk: FrontendSDK) => {
             error instanceof Error ? error.message : String(error);
           sessionErrors.push(`Session ${index + 1}: ${message}`);
         }
+
+        progress.value = Math.round(
+          ((index + 1) / processedRequests.length) * 100,
+        );
       }
 
       if (sessionErrors.length > 0) {
@@ -92,6 +98,7 @@ export const useReplaySession = (sdk: FrontendSDK) => {
   return {
     isCreating,
     creationProgress,
+    progress,
     createReplaySessionsInFrontend,
   };
 };
