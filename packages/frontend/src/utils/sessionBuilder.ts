@@ -14,30 +14,23 @@ type ParsedUrl = {
 };
 
 const parseUrl = (urlString: string): ParsedUrl | undefined => {
-  const urlRegex =
-    /^(https?):\/\/([^:/\s]+(?::\d+)?)(?:\/([^\s?]*))?(\?[^\s]*)?/;
-  const match = urlString.match(urlRegex);
-  if (match === null || match[1] === undefined || match[2] === undefined) {
+  /* eslint-disable compat/compat */
+  if (!URL.canParse(urlString)) {
+    return undefined;
+  }
+  const url = new URL(urlString);
+  /* eslint-enable compat/compat */
+
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
     return undefined;
   }
 
-  const hostPart = match[2];
-  const portMatch = hostPart.includes(":")
-    ? hostPart.split(":")
-    : [hostPart, undefined];
-  const hostname = portMatch[0] ?? hostPart;
-  const port = portMatch[1];
-
-  const pathPart = match[3];
-  const pathname =
-    pathPart !== undefined && pathPart !== "" ? "/" + pathPart : "/";
-
   return {
-    protocol: match[1] + ":",
-    hostname,
-    port,
-    pathname,
-    search: match[4],
+    protocol: url.protocol,
+    hostname: url.hostname,
+    port: url.port !== "" ? url.port : undefined,
+    pathname: url.pathname,
+    search: url.search !== "" ? url.search : undefined,
   };
 };
 
