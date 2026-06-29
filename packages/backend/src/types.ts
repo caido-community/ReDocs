@@ -9,5 +9,4 @@ export type {
   EnvironmentVariable,
   ImportResult,
   Result,
-  SessionCreationResult,
 } from "shared";

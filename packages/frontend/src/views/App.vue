@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import MenuBar from "primevue/menubar";
+import ProgressBar from "primevue/progressbar";
 import { computed, ref } from "vue";
 
 import { AuthenticationModal } from "../components/AuthenticationModal";
@@ -83,15 +84,13 @@ const processingStep = computed(
     environmentCreation.creationStep.value ||
     requestProcessing.processingStep.value,
 );
+const progress = computed(() =>
+  requestProcessing.isProcessing.value
+    ? requestProcessing.progress.value
+    : undefined,
+);
 
-const handleFileUploadSuccess = (
-  result: ImportResult,
-  fileContent?: string,
-  fileName?: string,
-) => {
-  if (fileContent && fileName) {
-    result.uploadedFileInfo = { content: fileContent, name: fileName };
-  }
+const handleFileUploadSuccess = (result: ImportResult, fileName?: string) => {
   handleImportSuccess(result, fileName);
 };
 
@@ -147,11 +146,7 @@ const handleVariablesSelected = async (
   envName: string,
 ) => {
   showEnvironment.value = false;
-  await environmentCreation.createEnvironment(
-    selectedVariables,
-    envName,
-    importResult.value?.uploadedFileInfo,
-  );
+  await environmentCreation.createEnvironment(selectedVariables, envName);
 };
 
 const handleAuthConfigured = async (authConfig: AuthConfig) => {
@@ -160,7 +155,6 @@ const handleAuthConfigured = async (authConfig: AuthConfig) => {
     selectedRequests.value,
     importResult.value?.collectionName || "Unknown",
     authConfig,
-    importResult.value?.uploadedFileInfo,
   );
 };
 
@@ -170,7 +164,6 @@ const handleAuthSkipped = async (authConfig?: AuthConfig) => {
     selectedRequests.value,
     importResult.value?.collectionName || "Unknown",
     authConfig || { type: "none" },
-    importResult.value?.uploadedFileInfo,
   );
 };
 </script>
@@ -210,9 +203,13 @@ const handleAuthSkipped = async (authConfig?: AuthConfig) => {
       <div v-if="page === 'Import'" class="h-full p-4">
         <div
           v-if="isProcessing"
-          class="text-center p-4 bg-primary-900 rounded-lg mb-4"
+          class="mb-4 rounded-lg border border-surface-700 bg-surface-800 p-4"
         >
-          <p class="text-secondary-400">{{ processingStep }}</p>
+          <p class="mb-3 text-sm font-medium text-surface-200">
+            {{ processingStep }}
+          </p>
+          <ProgressBar v-if="progress !== undefined" :value="progress" />
+          <ProgressBar v-else mode="indeterminate" style="height: 6px" />
         </div>
         <FileUploadArea
           :disabled="isProcessing"

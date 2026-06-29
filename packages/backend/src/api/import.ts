@@ -4,8 +4,8 @@ import { processImportFile as processImportFileService } from "../services/impor
 
 export const processImportFile = async (
   sdk: SDK,
-  fileContent: string,
+  filePath: string,
   fileName: string,
 ) => {
-  return await processImportFileService(sdk, fileContent, fileName);
+  return await processImportFileService(sdk, filePath, fileName);
 };

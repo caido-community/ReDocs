@@ -1,3 +1,3 @@
 export { buildRawRequest } from "./requestBuilder";
-export { createFileManager } from "./fileManager";
+export { buildProcessedRequests } from "./sessionBuilder";
 export { getPathFromUrl } from "./url";

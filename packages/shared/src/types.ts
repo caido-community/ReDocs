@@ -46,18 +46,7 @@ export type ImportResult = {
   baseUrl?: string;
   message?: string;
   error?: string;
-  uploadedFileInfo?: {
-    content: string;
-    name: string;
-  };
   savedFileName?: string;
-};
-
-export type SessionCreationResult = {
-  success: boolean;
-  processedRequests?: unknown[];
-  collectionName: string;
-  message?: string;
 };
 
 export type EnvironmentCreationResult = {

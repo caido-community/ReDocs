@@ -1,23 +1,7 @@
-import type {
-  AuthConfig,
-  EnvironmentVariable,
-  ImportedRequest,
-} from "../types/";
+import type { EnvironmentVariable } from "../types/";
 import type { FrontendSDK } from "../types.js";
 
 export const useImportRepository = (sdk: FrontendSDK) => {
-  const createSessionsFromRequests = async (
-    selectedRequests: ImportedRequest[],
-    collectionName: string,
-    authConfig: AuthConfig,
-  ) => {
-    return await sdk.backend.createSessionsFromRequests(
-      selectedRequests,
-      collectionName,
-      authConfig,
-    );
-  };
-
   const createEnvironmentVariables = async (
     selectedVariables: EnvironmentVariable[],
     environmentName: string,
@@ -29,7 +13,6 @@ export const useImportRepository = (sdk: FrontendSDK) => {
   };
 
   return {
-    createSessionsFromRequests,
     createEnvironmentVariables,
   };
 };

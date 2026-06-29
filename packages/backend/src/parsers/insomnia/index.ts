@@ -6,7 +6,7 @@ import { parseInsomniaBody } from "./body.js";
 import type { InsomniaBody } from "./body.js";
 import { parseInsomniaHeaders } from "./headers.js";
 
-export type InsomniaRequest = {
+type InsomniaRequest = {
   id: string;
   name: string;
   method: string;
