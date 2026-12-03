@@ -1,3 +1,4 @@
+import type { ImportResult } from "shared";
 import { ref } from "vue";
 
 import type { FrontendSDK } from "../../types.js";
@@ -54,7 +55,7 @@ export const useFileUpload = (
     try {
       const hostedFile = await sdk.files.create(file);
 
-      let result: Awaited<ReturnType<typeof sdk.backend.processImportFile>>;
+      let result: ImportResult;
       try {
         result = await sdk.backend.processImportFile(
           hostedFile.path,

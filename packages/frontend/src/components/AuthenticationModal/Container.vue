@@ -12,7 +12,7 @@ import type { AuthConfig, AuthenticationInfo } from "../../types/index";
 
 import { useAuthenticationForm } from "./useAuthenticationForm";
 
-const props = defineProps<{
+const { visible, authInfo, collectionName, requestCount } = defineProps<{
   visible: boolean;
   authInfo: AuthenticationInfo;
   collectionName: string;
@@ -26,15 +26,15 @@ const emit = defineEmits<{
 }>();
 
 const form = useAuthenticationForm(
-  () => props.visible,
-  () => props.authInfo,
+  () => visible,
+  () => authInfo,
   (config) => emit("auth-configured", config),
   (config) => emit("auth-skipped", config),
   () => emit("update:visible", false),
 );
 
 const dialogVisible = computed({
-  get: () => props.visible,
+  get: () => visible,
   set: (value: boolean) => emit("update:visible", value),
 });
 
@@ -44,7 +44,7 @@ function stringRefModel(ref: { value: string } | undefined) {
       ref !== undefined && "value" in ref ? String(ref.value ?? "") : "",
     set: (v: string) => {
       if (ref !== undefined && "value" in ref) {
-        (ref as { value: string }).value = v;
+        ref.value = v;
       }
     },
   });
@@ -95,21 +95,15 @@ const authTypeOptionsValue = computed(() => {
   <Dialog
     :visible="dialogVisible"
     modal
-    :style="{
-      width: '90vw',
-      maxWidth: '1000px',
-      height: 'auto',
-      maxHeight: '80vh',
-    }"
     :draggable="false"
-    class="authentication-modal"
+    class="authentication-modal w-11/12 max-w-250 max-h-4/5"
     :breakpoints="{ '960px': '98vw' }"
     @update:visible="$emit('update:visible', $event)"
   >
     <template #header>
       <div class="flex items-center gap-3">
-        <i class="fas fa-shield-alt text-xl text-secondary-400"></i>
-        <span class="text-lg font-semibold">Authentication Configuration</span>
+        <i class="fas fa-shield-alt text-title text-fg-secondary"></i>
+        <span class="text-heading font-bold">Authentication Configuration</span>
       </div>
     </template>
 
@@ -117,12 +111,12 @@ const authTypeOptionsValue = computed(() => {
       <Card>
         <template #content>
           <div class="flex items-center gap-3">
-            <i class="fas fa-file-import text-secondary-400"></i>
+            <i class="fas fa-file-import text-fg-secondary"></i>
             <div>
-              <h3 class="font-semibold text-surface-900 dark:text-surface-0">
+              <h3 class="font-bold text-fg-strong">
                 {{ collectionName }}
               </h3>
-              <p class="text-sm font-medium text-surface-0">
+              <p class="text-caption font-medium text-fg-strong">
                 {{ requestCount }} requests found
               </p>
             </div>
@@ -134,7 +128,7 @@ const authTypeOptionsValue = computed(() => {
             :closable="false"
             class="mb-4"
           >
-            <div class="text-sm">
+            <div class="text-caption">
               <strong>No Authentication Detected</strong> - You can still
               configure authentication manually if needed.
             </div>
@@ -145,7 +139,7 @@ const authTypeOptionsValue = computed(() => {
       <Card>
         <template #title>
           <div class="flex items-center gap-2">
-            <i class="fas fa-cog text-secondary-400"></i>
+            <i class="fas fa-cog text-fg-secondary"></i>
             <span>Configure Authentication</span>
           </div>
         </template>
@@ -154,7 +148,7 @@ const authTypeOptionsValue = computed(() => {
             <div class="mb-3">
               <label
                 for="authType"
-                class="block text-sm font-medium text-white mb-2"
+                class="block text-caption font-medium text-fg-strong mb-2"
               >
                 Authentication Type
               </label>
@@ -173,7 +167,7 @@ const authTypeOptionsValue = computed(() => {
               <div>
                 <label
                   for="apiKeyHeader"
-                  class="block text-sm font-medium text-white mb-2"
+                  class="block text-caption font-medium text-fg-strong mb-2"
                 >
                   Header Name
                 </label>
@@ -187,7 +181,7 @@ const authTypeOptionsValue = computed(() => {
               <div>
                 <label
                   for="apiKey"
-                  class="block text-sm font-medium text-white mb-2"
+                  class="block text-caption font-medium text-fg-strong mb-2"
                 >
                   API Key
                 </label>
@@ -204,7 +198,7 @@ const authTypeOptionsValue = computed(() => {
             <div v-if="isBearer" class="mb-3">
               <label
                 for="bearerToken"
-                class="block text-sm font-medium text-white mb-2"
+                class="block text-caption font-medium text-fg-strong mb-2"
               >
                 Bearer Token
               </label>
@@ -221,7 +215,7 @@ const authTypeOptionsValue = computed(() => {
               <div>
                 <label
                   for="basicUsername"
-                  class="block text-sm font-medium text-white mb-2"
+                  class="block text-caption font-medium text-fg-strong mb-2"
                 >
                   Username
                 </label>
@@ -235,7 +229,7 @@ const authTypeOptionsValue = computed(() => {
               <div>
                 <label
                   for="basicPassword"
-                  class="block text-sm font-medium text-white mb-2"
+                  class="block text-caption font-medium text-fg-strong mb-2"
                 >
                   Password
                 </label>
@@ -253,7 +247,7 @@ const authTypeOptionsValue = computed(() => {
               <div>
                 <label
                   for="customHeaderName"
-                  class="block text-sm font-medium text-white mb-2"
+                  class="block text-caption font-medium text-fg-strong mb-2"
                 >
                   Header Name
                 </label>
@@ -267,7 +261,7 @@ const authTypeOptionsValue = computed(() => {
               <div>
                 <label
                   for="customHeaderValue"
-                  class="block text-sm font-medium text-white mb-2"
+                  class="block text-caption font-medium text-fg-strong mb-2"
                 >
                   Header Value
                 </label>
@@ -284,7 +278,7 @@ const authTypeOptionsValue = computed(() => {
             <div class="mb-3">
               <label
                 for="hostname"
-                class="block text-sm font-medium text-white mb-2"
+                class="block text-caption font-medium text-fg-strong mb-2"
               >
                 Hostname (Optional)
               </label>
@@ -294,7 +288,7 @@ const authTypeOptionsValue = computed(() => {
                 placeholder="e.g., api.example.com or leave empty for auto-detection"
                 class="w-full"
               />
-              <small class="text-surface-600 dark:text-surface-300">
+              <small class="text-fg-muted">
                 Override the hostname for all requests. Leave empty to use
                 detected hostname from the API documentation.
               </small>
@@ -308,7 +302,7 @@ const authTypeOptionsValue = computed(() => {
       <div class="flex justify-end items-center gap-3">
         <Button
           label="Skip Authentication"
-          severity="secondary"
+          severity="contrast"
           class="flex items-center"
           @click="form.skip"
         >

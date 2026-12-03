@@ -44,7 +44,7 @@ export const useDocContent = () => {
   const supportedFormats = [
     {
       title: "Postman Collections",
-      color: "text-primary-400",
+      color: "text-fg-primary",
       items: [
         "Collection v2.1 format (.json)",
         "Environment variables support",
@@ -53,7 +53,7 @@ export const useDocContent = () => {
     },
     {
       title: "OpenAPI Specifications",
-      color: "text-primary-400",
+      color: "text-fg-primary",
       items: [
         "OpenAPI 3.x (.json only)",
         "Swagger 2.0 (.json only)",
@@ -62,7 +62,7 @@ export const useDocContent = () => {
     },
     {
       title: "Insomnia",
-      color: "text-primary-400",
+      color: "text-fg-primary",
       items: [
         "Export (e.g. All Data or document) as JSON",
         "Requests and auth detected",
@@ -71,7 +71,7 @@ export const useDocContent = () => {
     },
     {
       title: "Bruno",
-      color: "text-primary-400",
+      color: "text-fg-primary",
       items: [
         "OpenCollection YAML (.yaml, .yml): import directly",
         "Or Share → Export as Postman/OpenAPI, then import",
@@ -79,7 +79,7 @@ export const useDocContent = () => {
     },
     {
       title: "Postman Environments",
-      color: "text-primary-400",
+      color: "text-fg-primary",
       items: [
         "Environment files (.json)",
         "Auto-detection of secrets",

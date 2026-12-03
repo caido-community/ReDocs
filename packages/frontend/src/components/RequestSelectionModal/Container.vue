@@ -12,7 +12,7 @@ import { collectionTypeToLabel } from "../../types/index";
 
 import { getMethodBadgeClass, useRequestTable } from "./useRequestTable";
 
-const props = defineProps<{
+const { visible, requests, collectionName, collectionType } = defineProps<{
   visible: boolean;
   requests: ImportedRequest[];
   collectionName: string;
@@ -26,14 +26,14 @@ const emit = defineEmits<{
 }>();
 
 const table = useRequestTable(
-  () => props.requests,
+  () => requests,
   (selected) => emit("requests-selected", selected),
   () => emit("selection-cancelled"),
   () => emit("update:visible", false),
 );
 
 const dialogVisible = computed({
-  get: () => props.visible,
+  get: () => visible,
   set: (value: boolean) => emit("update:visible", value),
 });
 
@@ -86,21 +86,15 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
   <Dialog
     :visible="dialogVisible"
     modal
-    :style="{
-      width: '90vw',
-      maxWidth: '1000px',
-      height: 'auto',
-      maxHeight: '80vh',
-    }"
     :draggable="false"
-    class="request-selection-modal"
+    class="request-selection-modal w-11/12 max-w-250 max-h-4/5"
     :breakpoints="{ '960px': '98vw' }"
     @update:visible="dialogVisible = $event"
   >
     <template #header>
       <div class="flex items-center gap-3">
-        <i class="fas fa-list text-xl text-secondary-400"></i>
-        <span class="text-lg font-semibold">Select Requests to Import</span>
+        <i class="fas fa-list text-title text-fg-secondary"></i>
+        <span class="text-heading font-bold">Select Requests to Import</span>
       </div>
     </template>
 
@@ -109,14 +103,12 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
         <template #content>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <i class="fas fa-file-import text-secondary-400"></i>
+              <i class="fas fa-file-import text-fg-secondary"></i>
               <div>
-                <h3 class="font-semibold text-surface-900 dark:text-surface-0">
+                <h3 class="font-bold text-fg-strong">
                   {{ collectionName }}
                 </h3>
-                <p
-                  class="text-sm font-medium text-surface-600 dark:text-surface-300"
-                >
+                <p class="text-caption font-medium text-fg-muted">
                   {{ totalCountValue }}
                   {{ collectionTypeToLabel(collectionType) }}
                   requests found
@@ -125,9 +117,7 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
             </div>
 
             <div class="text-right">
-              <p
-                class="text-sm font-medium text-surface-900 dark:text-surface-0"
-              >
+              <p class="text-caption font-medium text-fg-strong">
                 {{ selectedCountValue }} of {{ totalCountValue }} selected
               </p>
             </div>
@@ -139,7 +129,7 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
         <template #title>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <i class="fas fa-table text-secondary-400"></i>
+              <i class="fas fa-table text-fg-secondary"></i>
               <span>Available Requests</span>
             </div>
 
@@ -150,7 +140,7 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
                 class="select-all-checkbox"
               />
               <label
-                class="text-sm font-medium text-surface-900 dark:text-surface-0 cursor-pointer"
+                class="text-caption font-medium text-fg-strong cursor-pointer"
                 @click="table.toggleSelectAll()"
               >
                 {{ selectAllChecked ? "Unselect All" : "Select All" }}
@@ -159,18 +149,18 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
           </div>
         </template>
         <template #content>
-          <div class="rounded-md overflow-hidden border border-surface-600">
+          <div class="rounded overflow-hidden border border-line-default">
             <DataTable
               :value="tableRows"
               data-key="id"
               scrollable
               scroll-height="400px"
               :virtual-scroller-options="{ itemSize: 46 }"
-              class="request-selection-table"
+              class="request-selection-table [&_th]:border-t-0!"
               striped-rows
               size="small"
             >
-              <Column header="" :style="{ width: '60px' }">
+              <Column header="" class="w-15">
                 <template #body="{ data }">
                   <div v-if="data" class="flex justify-center" @click.stop>
                     <Checkbox
@@ -184,7 +174,7 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
                 </template>
               </Column>
 
-              <Column header="Method" :style="{ width: '100px' }">
+              <Column header="Method" class="w-25">
                 <template #body="{ data }">
                   <div
                     v-if="data"
@@ -198,7 +188,7 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
                 </template>
               </Column>
 
-              <Column header="Path" field="path" :style="{ minWidth: '200px' }">
+              <Column header="Path" field="path" class="min-w-50">
                 <template #body="{ data }">
                   <div
                     v-if="data"
@@ -206,7 +196,7 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
                     @click="table.handleRowClick(data)"
                   >
                     <code
-                      class="whitespace-nowrap text-sm font-mono text-surface-800 dark:text-surface-200 bg-surface-100 dark:bg-surface-800 px-2 py-1 rounded"
+                      class="whitespace-nowrap text-caption font-mono text-fg-default bg-surface-subtle px-2 py-1 rounded"
                     >
                       {{ data.path }}
                     </code>
@@ -214,16 +204,14 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
                 </template>
               </Column>
 
-              <Column header="Name" field="name" :style="{ minWidth: '250px' }">
+              <Column header="Name" field="name" class="min-w-64">
                 <template #body="{ data }">
                   <div
                     v-if="data"
                     class="cursor-pointer"
                     @click="table.handleRowClick(data)"
                   >
-                    <span
-                      class="whitespace-nowrap text-sm text-surface-900 dark:text-surface-0"
-                    >
+                    <span class="whitespace-nowrap text-caption text-fg-strong">
                       {{ data.name }}
                     </span>
                   </div>
@@ -237,12 +225,12 @@ const totalCountValue = computed(() => unwrapNumber(table.totalCount));
 
     <template #footer>
       <div class="flex justify-between items-center px-6 py-4">
-        <span class="text-sm text-surface-600 dark:text-surface-300 pr-4">
+        <span class="text-caption text-fg-muted pr-4">
           {{ selectedCountValue }} requests will be imported
         </span>
         <Button
           label="Cancel Import"
-          severity="secondary"
+          severity="contrast"
           class="flex items-center gap-2 mr-4"
           @click="table.handleCancel"
         >

@@ -158,7 +158,7 @@ export const useEnvironmentTable = (
         enabled: item.enabled,
         isSecret: item.isSecret,
       }));
-    onContinue(selected as EnvironmentVariable[], environmentName());
+    onContinue(selected, environmentName());
     onClose();
   };
 
