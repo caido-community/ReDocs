@@ -13,7 +13,7 @@ import type { EnvironmentVariable } from "../../types/index";
 
 import { useEnvironmentTable } from "./useEnvironmentTable";
 
-const props = defineProps<{
+const { visible, variables, environmentName } = defineProps<{
   visible: boolean;
   variables: EnvironmentVariable[];
   environmentName: string;
@@ -29,15 +29,15 @@ const emit = defineEmits<{
 }>();
 
 const table = useEnvironmentTable(
-  () => props.variables,
-  () => props.environmentName,
+  () => variables,
+  () => environmentName,
   (selected, envName) => emit("variables-selected", selected, envName),
   () => emit("selection-cancelled"),
   () => emit("update:visible", false),
 );
 
 const dialogVisible = computed({
-  get: () => props.visible,
+  get: () => visible,
   set: (value: boolean) => emit("update:visible", value),
 });
 
@@ -104,21 +104,15 @@ const totalCountValue = computed(() => {
     :visible="dialogVisible"
     :modal="true"
     :closable="true"
-    :style="{
-      width: '90vw',
-      maxWidth: '1000px',
-      height: 'auto',
-      maxHeight: '80vh',
-    }"
     :draggable="false"
-    class="environment-selection-modal"
+    class="environment-selection-modal w-11/12 max-w-250 max-h-4/5"
     :breakpoints="{ '960px': '98vw' }"
     @update:visible="dialogVisible = $event"
   >
     <template #header>
       <div class="flex items-center gap-3">
-        <i class="fas fa-cogs text-xl text-secondary-400"></i>
-        <span class="text-lg font-semibold">Select Variables to Import</span>
+        <i class="fas fa-cogs text-title text-fg-secondary"></i>
+        <span class="text-heading font-bold">Select Variables to Import</span>
       </div>
     </template>
 
@@ -127,23 +121,19 @@ const totalCountValue = computed(() => {
         <template #content>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <i class="fas fa-layer-group text-secondary-400"></i>
+              <i class="fas fa-layer-group text-fg-secondary"></i>
               <div>
-                <h3 class="font-semibold text-surface-900 dark:text-surface-0">
+                <h3 class="font-bold text-fg-strong">
                   {{ environmentName }}
                 </h3>
-                <p
-                  class="text-sm font-medium text-surface-600 dark:text-surface-300"
-                >
+                <p class="text-caption font-medium text-fg-muted">
                   {{ totalCountValue }} environment variables found
                 </p>
               </div>
             </div>
 
             <div class="text-right">
-              <p
-                class="text-sm font-medium text-surface-900 dark:text-surface-0"
-              >
+              <p class="text-caption font-medium text-fg-strong">
                 {{ selectedCountValue }} of {{ totalCountValue }} selected
               </p>
             </div>
@@ -155,7 +145,7 @@ const totalCountValue = computed(() => {
         <template #title>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <i class="fas fa-table text-secondary-400"></i>
+              <i class="fas fa-table text-fg-secondary"></i>
               <span>Available Variables</span>
             </div>
 
@@ -166,7 +156,7 @@ const totalCountValue = computed(() => {
                 class="select-all-checkbox"
               />
               <label
-                class="text-sm font-medium text-surface-900 dark:text-surface-0 cursor-pointer"
+                class="text-caption font-medium text-fg-strong cursor-pointer"
                 @click="table.toggleSelectAll()"
               >
                 {{ selectAllChecked ? "Unselect All" : "Select All" }}
@@ -175,18 +165,18 @@ const totalCountValue = computed(() => {
           </div>
         </template>
         <template #content>
-          <div class="rounded-md overflow-hidden border border-surface-600">
+          <div class="rounded overflow-hidden border border-line-default">
             <DataTable
               :value="tableRows"
               data-key="id"
               scrollable
               scroll-height="400px"
               :rows="50"
-              class="variable-selection-table"
+              class="variable-selection-table [&_th]:border-t-0!"
               striped-rows
               size="small"
             >
-              <Column header="" :style="{ width: '60px' }">
+              <Column header="" class="w-15">
                 <template #body="{ data }">
                   <div v-if="data" class="flex justify-center" @click.stop>
                     <Checkbox
@@ -200,7 +190,7 @@ const totalCountValue = computed(() => {
                 </template>
               </Column>
 
-              <Column header="Variable Name" :style="{ minWidth: '200px' }">
+              <Column header="Variable Name" class="min-w-50">
                 <template #body="{ data }">
                   <div
                     v-if="data"
@@ -220,7 +210,7 @@ const totalCountValue = computed(() => {
                 </template>
               </Column>
 
-              <Column header="Value" :style="{ minWidth: '250px' }">
+              <Column header="Value" class="min-w-64">
                 <template #body="{ data }">
                   <div
                     v-if="data"
@@ -242,7 +232,7 @@ const totalCountValue = computed(() => {
                 </template>
               </Column>
 
-              <Column header="Type" :style="{ width: '140px' }">
+              <Column header="Type" class="w-35">
                 <template #body="{ data }">
                   <div
                     v-if="data"
@@ -265,7 +255,7 @@ const totalCountValue = computed(() => {
                 </template>
               </Column>
 
-              <Column header="Status" :style="{ width: '100px' }">
+              <Column header="Status" class="w-25">
                 <template #body="{ data }">
                   <div
                     v-if="data"
@@ -276,15 +266,15 @@ const totalCountValue = computed(() => {
                       <i
                         :class="
                           data.enabled
-                            ? 'fas fa-check-circle text-green-500'
-                            : 'fas fa-times-circle text-gray-500'
+                            ? 'fas fa-check-circle text-fg-success'
+                            : 'fas fa-times-circle text-fg-subtle'
                         "
                       ></i>
                       <span
                         :class="
-                          data.enabled ? 'text-green-400' : 'text-gray-400'
+                          data.enabled ? 'text-fg-success' : 'text-fg-muted'
                         "
-                        class="text-sm font-medium"
+                        class="text-caption font-medium"
                       >
                         {{ data.enabled ? "Enabled" : "Disabled" }}
                       </span>
@@ -300,9 +290,9 @@ const totalCountValue = computed(() => {
 
     <template #footer>
       <div class="flex justify-between items-center px-6 py-4">
-        <span class="text-sm text-surface-600 dark:text-surface-300 pr-4">
+        <span class="text-caption text-fg-muted pr-4">
           {{ selectedCountValue }} variables will be imported into:
-          <span class="text-secondary-400 font-mono"
+          <span class="text-fg-secondary font-mono"
             >[ReDocs]-{{ environmentName }}</span
           >
         </span>
@@ -310,7 +300,7 @@ const totalCountValue = computed(() => {
         <div class="flex items-center gap-4">
           <Button
             label="Cancel Import"
-            severity="secondary"
+            severity="contrast"
             class="flex items-center gap-2"
             @click="table.handleCancel"
           >

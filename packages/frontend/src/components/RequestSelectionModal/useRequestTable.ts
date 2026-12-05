@@ -26,22 +26,22 @@ const ensureUniqueId = (baseId: string, usedIds: Set<string>): string => {
 };
 
 export const getMethodBadgeClass = (method: string): string => {
-  const base = "px-3 py-1.5 text-xs font-bold rounded-md border";
+  const base = "px-3 py-1.5 text-caption font-bold rounded border";
   const upper =
     typeof method === "string" && method !== "" ? method.toUpperCase() : "GET";
   switch (upper) {
     case "GET":
-      return `${base} bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-800`;
+      return `${base} bg-surface-success text-fg-success border-line-success`;
     case "POST":
-      return `${base} bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800`;
+      return `${base} bg-surface-info text-fg-info border-line-info`;
     case "PUT":
-      return `${base} bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-900/20 dark:text-orange-400 dark:border-orange-800`;
+      return `${base} bg-surface-warn text-fg-warn border-line-warn`;
     case "PATCH":
-      return `${base} bg-yellow-50 text-yellow-700 border-yellow-200 dark:bg-yellow-900/20 dark:text-yellow-400 dark:border-yellow-800`;
+      return `${base} bg-category-amber-fill text-category-amber-fg border-category-amber-line`;
     case "DELETE":
-      return `${base} bg-red-50 text-red-700 border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800`;
+      return `${base} bg-surface-danger text-fg-danger border-line-danger`;
     default:
-      return `${base} bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-900/20 dark:text-gray-400 dark:border-gray-800`;
+      return `${base} bg-surface-subtle text-fg-muted border-line-default`;
   }
 };
 

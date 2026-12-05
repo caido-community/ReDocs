@@ -81,6 +81,7 @@ export const useReplaySession = (sdk: FrontendSDK) => {
       }
 
       if (sessionErrors.length > 0) {
+        // eslint-disable-next-line no-console -- the toast below points users to these details in the console
         console.warn("Some sessions failed to create:", sessionErrors);
         sdk.window.showToast(
           `${createdCount}/${processedRequests.length} sessions created. Check the console for details.`,

@@ -39,6 +39,7 @@ export const buildRawRequest = (spec: RequestSpec): string => {
 
     return request;
   } catch (error) {
+    // eslint-disable-next-line no-console -- keeps the parse error visible while falling back to a minimal request
     console.error("Error building raw request:", error);
     const method = spec?.method || "GET";
     const path = spec?.path || "/";

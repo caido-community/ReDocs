@@ -74,7 +74,7 @@ function findWorkspaceName(resources: InsomniaResource[]): string {
       typeof (r as Record<string, unknown>)._type === "string" &&
       ((r as Record<string, unknown>)._type as string).toLowerCase() ===
         "workspace",
-  ) as Record<string, unknown> | undefined;
+  );
   if (workspace !== undefined && typeof workspace.name === "string") {
     return workspace.name;
   }

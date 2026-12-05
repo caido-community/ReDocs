@@ -171,7 +171,7 @@ async function parseOpenAPIOperation(
           name: (param.name as string) ?? "",
           in: (param.in as OpenAPIRequest["parameters"][0]["in"]) ?? "query",
           required: (param.required as boolean) ?? false,
-          schema: (param.schema ?? param.type ?? "string") as unknown,
+          schema: param.schema ?? param.type ?? "string",
           example: param.example,
         });
         if (param.in === "header" && param.example !== undefined) {

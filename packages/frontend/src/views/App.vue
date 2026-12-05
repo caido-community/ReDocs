@@ -173,14 +173,14 @@ const handleAuthSkipped = async (authConfig?: AuthConfig) => {
     <MenuBar breakpoint="320px">
       <template #start>
         <div class="flex">
-          <div class="px-3 py-2 font-bold text-gray-300">ReDocs</div>
+          <div class="px-3 py-2 font-bold text-fg-muted">ReDocs</div>
           <div
             v-for="(item, index) in items"
             :key="index"
-            class="px-3 py-2 cursor-pointer text-gray-300 rounded transition-all duration-200 ease-in-out"
+            class="px-3 py-2 cursor-pointer text-fg-muted rounded transition-all duration-200 ease-in-out"
             :class="{
-              'bg-zinc-800/40': page === item.label,
-              'hover:bg-gray-800/10': page !== item.label,
+              'bg-surface-selected text-fg-strong': page === item.label,
+              'hover:bg-surface-hover': page !== item.label,
             }"
             @mousedown="item.command"
           >
@@ -191,7 +191,7 @@ const handleAuthSkipped = async (authConfig?: AuthConfig) => {
 
       <template #end>
         <div class="flex items-center gap-2 flex-shrink-0">
-          <span class="text-sm text-gray-400">
+          <span class="text-caption text-fg-muted">
             Import API docs as Caido Replay sessions
           </span>
         </div>
@@ -203,13 +203,13 @@ const handleAuthSkipped = async (authConfig?: AuthConfig) => {
       <div v-if="page === 'Import'" class="h-full p-4">
         <div
           v-if="isProcessing"
-          class="mb-4 rounded-lg border border-surface-700 bg-surface-800 p-4"
+          class="mb-4 rounded border border-line-subtle bg-surface-raised p-4"
         >
-          <p class="mb-3 text-sm font-medium text-surface-200">
+          <p class="mb-3 text-caption font-medium text-fg-strong">
             {{ processingStep }}
           </p>
           <ProgressBar v-if="progress !== undefined" :value="progress" />
-          <ProgressBar v-else mode="indeterminate" style="height: 6px" />
+          <ProgressBar v-else mode="indeterminate" class="h-1.5" />
         </div>
         <FileUploadArea
           :disabled="isProcessing"
